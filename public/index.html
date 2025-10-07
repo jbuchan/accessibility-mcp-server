@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Tester</title>
+    <style>
+        .hidden { display: none; }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Accessibility Tester</h1>
+        <form id="test-form">
+            <div class="url-input-container">
+                <input type="text" id="url-input" placeholder="Enter a URL to test (e.g., https://www.example.com)" value="https://">
+                <button type="button" id="history-toggle-button" aria-label="Toggle URL History">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <div id="url-history-dropdown" class="hidden"></div>
+            </div>
+
+            <div class="form-options">
+                <div class="form-group">
+                    <label for="wcag-level">WCAG Level:</label>
+                    <select id="wcag-level" name="wcag-level">
+                        <option value="wcag2a" selected>WCAG 2.0 A</option>
+                        <option value="wcag2aa">WCAG 2.0 AA</option>
+                        <option value="wcag2aaa">WCAG 2.0 AAA</option>
+                        <option value="wcag21a">WCAG 2.1 A</option>
+                        <option value="wcag21aa">WCAG 2.1 AA</option>
+                        <option value="wcag21aaa">WCAG 2.1 AAA</option>
+                        <option value="wcag22a">WCAG 2.2 A</option>
+                        <option value="wcag22aa">WCAG 2.2 AA</option>
+                        <option value="wcag22aaa">WCAG 2.2 AAA</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <fieldset id="criticality-filter">
+                        <legend>Filter by Criticality:</legend>
+                        <div class="criticality-options">
+                            <div><input type="checkbox" id="crit-all" value="all" checked> <label for="crit-all">All</label></div>
+                            <div><input type="checkbox" id="crit-critical" value="critical"> <label for="crit-critical">Critical</label></div>
+                            <div><input type="checkbox" id="crit-serious" value="serious"> <label for="crit-serious">Serious</label></div>
+                            <div><input type="checkbox" id="crit-moderate" value="moderate"> <label for="crit-moderate">Moderate</label></div>
+                            <div><input type="checkbox" id="crit-minor" value="minor"> <label for="crit-minor">Minor</label></div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Run Test</button>
+            </div>
+        </form>
+
+        <div id="controls" class="hidden">
+            <button id="new-test-button">Start New Test</button>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Running accessibility scan...</p>
+        </div>
+
+        <div id="error-container" class="hidden">
+            <p id="error-message"></p>
+        </div>
+
+        <div id="results-container" class="hidden">
+            <h2>Test Results</h2>
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th data-sort="id">Type</th>
+                        <th data-sort="description">Description</th>
+                        <th data-sort="impact">Criticality</th>
+                        <th>Element</th>
+                        <th>URL</th>
+                        <th>Suggested Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Results will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script src="logic.js" type="module"></script>
+    <script src="client.js" type="module" defer></script>
+</body>
+</html>
