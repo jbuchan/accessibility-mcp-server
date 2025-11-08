@@ -2,6 +2,10 @@
 
 A Model Context Protocol (MCP) server for automated accessibility testing using Playwright and axe-core against WCAG standards.
 
+<a href="https://glama.ai/mcp/servers/@jbuchan/accessibility-mcp-server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@jbuchan/accessibility-mcp-server/badge" alt="Accessibility Server MCP server" />
+</a>
+
 ## Overview
 
 This server provides AI agents (LLMs) with the ability to perform comprehensive accessibility audits on websites. It leverages industry-standard tools to deliver detailed reports on WCAG compliance violations and recommendations.
